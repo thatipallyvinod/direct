@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alphabet Grid</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 20px;
+        }
+        .circle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100px;
+            height: 100px;
+            background-color: #87cefa;
+            border-radius: 50%;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.3s;
+        }
+        .circle:hover {
+            background-color: #4682b4;
+        }
+        form {
+            display: none;
+        }
+    </style>
+    <script>
+        function callApi(letter) {
+            document.getElementById('tableInput').value = letter;
+            document.getElementById('bookingForm').submit();
+        }
+    </script>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="circle" onclick="callApi('A')">A</div>
+        <div class="circle" onclick="callApi('B')">B</div>
+        <div class="circle" onclick="callApi('C')">C</div>
+        <div class="circle" onclick="callApi('D')">D</div>
+        <div class="circle" onclick="callApi('E')">E</div>
+        <div class="circle" onclick="callApi('F')">F</div>
+        <div class="circle" onclick="callApi('G')">G</div>
+        <div class="circle" onclick="callApi('H')">H</div>
+        <div class="circle" onclick="callApi('I')">I</div>
+        <div class="circle" onclick="callApi('J')">J</div>
+        <div class="circle" onclick="callApi('K')">K</div>
+        <div class="circle" onclick="callApi('L')">L</div>
+    </div>
+
+    <form id="bookingForm" th:action="@{/customer/booking/make}" method="post" th:object="${booking}">
+        <input type="hidden" id="tableInput" name="table" th:field="*{tableNumber}">
+		<input type="hidden" th:field="*{name}">
+		<input type="hidden" th:field="*{email}">
+		<input type="hidden" th:field="*{date}">
+		<input type="hidden" th:field="*{time}">
+		<input type="hidden" th:field="*{numberOfPeople}">
+    </form>
+</body>
+</html>

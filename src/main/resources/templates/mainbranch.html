@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .background {
+            height: 654px;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBpXu7yk_JgQqb5_wPmp2QaEGRvqzqyr9ZNg&s");
+            background-attachment: fixed;
+            background-position: center;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            height: 500px;
+            width: 35%;
+            background-color: black;
+            margin: 100px auto;
+            position: relative;
+            top: 100px;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+        }
+
+        .outline {
+            border: 2px dotted goldenrod;
+            outline-offset: -30px;
+            position: relative;
+            top: 20px;
+            margin-bottom: 40px;
+            margin-left: 40px;
+            margin-right: 40px;
+            padding: 15px 40px;
+        }
+
+        .Text {
+            height: 420px;
+            width: 110%;
+            position: relative;
+            top: 15px;
+            right: 12px;
+            text-align: center;
+            color: beige;
+        }
+
+        hr {
+            border-color: slategray;
+            border-width: 1px;
+        }
+
+        .register {
+            width: 35%;
+            background-color: whitesmoke;
+            margin: 100px auto;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+        }
+
+        .heading-yellow {
+            position: relative;
+            color: darkcyan;
+            font-size: 35px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        form {
+            display: grid;
+            padding: 20px;
+        }
+
+        .form-fields {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        input,
+        select {
+            padding: 10px 15px;
+            height: 30px;
+            border-radius: 100px;
+            margin: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .btu {
+            background-color: black;
+            color: #fff;
+            border: none;
+            border-radius: 100px;
+            height: 50px;
+            width: 50%;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+            cursor: pointer;
+        }
+
+        #p {
+            color: deeppink;
+        }
+
+        .header {
+            width: 100%;
+            height: 75px;
+            background-color: black;
+            background-image: url("https://image.shutterstock.com/image-vector/food-service-vector-logo-design-260nw-252714379.jpg");
+            background-size: 110px;
+            background-repeat: no-repeat;
+            background-position: 150px;
+        }
+
+        .header ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+
+        .header ul li {
+            margin: 30px 20px;
+            font-size: large;
+            font-weight: bolder;
+        }
+
+        .header ul li a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .header ul li a:hover {
+            color: darkorange;
+        }
+
+        .header ul li::after {
+            content: '';
+            background-color: lawngreen;
+            height: 3px;
+            width: 0;
+            bottom: -8px;
+            transition: 0.6s;
+            position: absolute;
+            left: 0;
+        }
+
+        .header ul li:hover::after {
+            width: 100%;
+        }
+
+        .branch {
+            color: rgb(255, 0, 0);
+            text-align: center;
+            position: relative;
+            top: 20px;
+        }
+
+        #loadingMessage {
+            display: none;
+            text-align: center;
+            color: red;
+        }
+    </style>
+
+    <script>
+        function showNumberOfPeopleInput() {
+            var select = document.getElementById("numberOfPeopleSelect");
+            var inputContainer = document.getElementById("numberOfPeopleInputContainer");
+
+            if (select.value === "5+") {
+                inputContainer.style.display = "block";
+            } else {
+                inputContainer.style.display = "none";
+            }
+        }
+
+        function validateNameInput(event) {
+            var input = event.target;
+            input.value = input.value.replace(/[^a-zA-Z\s]/g, '');
+        }
+
+        function clearEmailPlaceholder() {
+            var emailInput = document.getElementById("emailInput");
+            if (emailInput.value === "@.com") {
+                emailInput.value = "";
+            }
+        }
+
+        function restoreEmailPlaceholder() {
+            var emailInput = document.getElementById("emailInput");
+            if (emailInput.value === "") {
+                emailInput.value = "@.com";
+            }
+        }
+
+        window.onload = function () {
+            var emailInput = document.getElementById("emailInput");
+            emailInput.value = "@.com";
+            emailInput.onfocus = clearEmailPlaceholder;
+            emailInput.onblur = restoreEmailPlaceholder;
+        };
+
+        function submitBookingForm(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            var loadingMessage = document.getElementById("loadingMessage");
+            loadingMessage.style.display = "block"; // Show the loading message
+
+            setTimeout(function () {
+                alert('Table booked successfully!'); // Show success message
+                sendEmail(); // Call the function to send email
+            }, 2000); // Adjust the delay as needed (currently 2 seconds)
+        }
+
+        function sendEmail() {
+            // Get form values
+            var customerName = document.getElementById("customerName").value;
+            var email = document.getElementById("emailInput").value;
+            var contactNo = document.getElementById("contactNo").value;
+            var date = document.getElementById("date").value;
+            var time = document.getElementById("time").value;
+            var numberOfPeople = document.getElementById("numberOfPeopleSelect").value;
+            var table = document.getElementById("Selecttable").value;
+
+            // Prepare email parameters
+            var params = {
+                customer_name: customerName,
+                email_id: email,
+                phone_number: contactNo,
+                booking_date: date,
+                booking_time: time,
+                number_of_people: numberOfPeople,
+                table_number: table
+            };
+
+            // Send email using EmailJS
+            emailjs.send("service_9l6oodp", "template_dsnmo2b", params)
+                .then(function (response) {
+                    console.log("Email sent successfully", response);
+                    alert("Your table booked successfully!");
+                }, function (error) {
+                    console.log("Failed to send email", error);
+                    alert("Failed to send booking details. Please try again later.");
+                });
+        }
+    </script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init("5T0JFzNho655mR5iK");
+        })();
+    </script>
+
+</head>
+
+<body>
+
+    <div class="header">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="background">
+        <div class="branch">
+            <h1>Welcome to Main Branch</h1>
+        </div>
+        <div class="container">
+            <div class="outline">
+                <div class="Text">
+                    <h1 style="font-size: 40px;">Time Open</h1><br>
+                    <h3 style="color: darkolivegreen; font-size: 20px;">Monday-Friday</h3><br>
+                    <p>7am - 11am (Breakfast)</p><br>
+                    <p>12pm - 4pm (Lunch)</p><br>
+                    <p>6pm - 11pm (Dinner)</p><br>
+                    <h3 style="color: darkolivegreen;">Saturday and Sunday</h3><br>
+                    <p>8am - 12pm (Breakfast)</p><br>
+                    <p>1pm - 5pm (Lunch)</p><br>
+                    <p>7pm - 12am (Dinner)</p>
+                </div>
+            </div>
+            <div class="register">
+                <h1 class="heading-yellow">Book Your Table</h1>
+                <form id="bookingForm" onsubmit="submitBookingForm(event); return false;">
+                    <div class="form-fields">
+                        <input type="text" id="customerName" placeholder="Name" required oninput="validateNameInput(event)">
+                        <input type="email" id="emailInput" placeholder="@.com" required>
+                    </div>
+                    <div class="form-fields">
+                        <input type="text" id="contactNo" placeholder="Contact No" required>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-fields">
+                        <input type="time" id="time" required>
+                        <select id="numberOfPeopleSelect" onchange="showNumberOfPeopleInput()" required>
+                            <option value="" disabled selected>Number of People</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5+">5+</option>
+                        </select>
+                    </div>
+                    <div id="numberOfPeopleInputContainer" style="display: none;" class="form-fields">
+                        <input type="text" id="additionalPeople" placeholder="Specify number if more than 5">
+                    </div>
+                    <div class="form-fields">
+                        <select id="Selecttable" required>
+                            <option value="" disabled selected>Select Table</option>
+                            <option value="1">Table 1</option>
+                            <option value="2">Table 2</option>
+                            <option value="3">Table 3</option>
+                        </select>
+                    </div>
+                    <input type="submit" value="Book Now" class="btu">
+                    <p id="loadingMessage">Booking your table...</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

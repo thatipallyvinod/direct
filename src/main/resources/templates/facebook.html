@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duplicate Facebook App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        #header {
+            background-color: #3b5998;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+        #container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 40px);
+        }
+        #app {
+            background-color: #fff;
+            width: 300px;
+            height: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        #sidebar {
+            background-color: #f0f2f5;
+            width: 70px;
+            height: 100%;
+            float: left;
+        }
+        #main-content {
+            padding: 20px;
+            float: left;
+            width: calc(100% - 70px);
+        }
+        #footer {
+            background-color: #f0f2f5;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <h1>Facebook</h1>
+    </div>
+    <div id="container">
+        <div id="app">
+            <div id="sidebar">
+                <!-- Sidebar content -->
+            </div>
+            <div id="main-content">
+                <!-- Main content -->
+            </div>
+        </div>
+    </div>
+    <div id="footer">
+        <p>&copy; 2024 Facebook</p>
+    </div>
+</body>
+</html>

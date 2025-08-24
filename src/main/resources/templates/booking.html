@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .background {
+            height: 654px;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBpXu7yk_JgQqb5_wPmp2QaEGRvqzqyr9ZNg&s");
+            background-attachment: fixed;
+            background-position: center;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            height: 500px;
+            width: 35%;
+            background-color: black;
+            margin-left: 100px;
+            margin-right: 100px;
+            position: relative;
+            top: 100px;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+        }
+
+        .outline {
+            border: 2px dotted goldenrod;
+            outline-offset: -30px;
+            position: relative;
+            top: 20px;
+            margin-bottom: 40px;
+            margin-left: 40px;
+            margin-right: 40px;
+            padding: 15px 40px;
+        }
+
+        .Text {
+            height: 420px;
+            width: 110%;
+            position: relative;
+            top: 15px;
+            right: 12px;
+            text-align: center;
+            color: beige;
+        }
+
+        hr {
+            border-color: slategray;
+            border-width: 1px;
+        }
+
+        .register {
+            height: 500px;
+            width: 45%;
+            background-color: whitesmoke;
+            margin: 100px 100px;
+            position: relative;
+            bottom: 500px;
+            left: 650px;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+        }
+
+        .heading-yellow {
+            position: relative;
+            top: 10px;
+            left: 110px;
+            color: darkcyan;
+            font-size: 35px;
+        }
+
+        form {
+            display: grid;
+        }
+
+        .form-fields {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .form-fields p {
+            flex: 1;
+            margin-right: 15px;
+            color: deeppink;
+        }
+
+        .form-fields input,
+        .form-fields select {
+            flex: 2;
+            padding: 5px 10px;
+            margin-left: 10px;
+            border-radius: 100px;
+            height: 30px;
+            width: 30% !important;
+        }
+
+        .btu {
+            background-color: black;
+            color: #fff;
+            border: none;
+            border-radius: 100px 100px;
+            height: 50px;
+            width: 50%;
+            position: relative;
+            margin-bottom: 10px;
+            top: 20px;
+            left: 130px;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+        }
+
+        #p {
+            position: relative;
+            left: 50px;
+            color: deeppink;
+        }
+
+        .header {
+            width: 100%;
+            height: 75px;
+            background-color: black;
+            background-image: url("https://image.shutterstock.com/image-vector/food-service-vector-logo-design-260nw-252714379.jpg");
+            background-size: 110px;
+            background-repeat: no-repeat;
+            background-position: 150px;
+        }
+
+        .header ul li {
+            display: inline-block;
+            margin: 30px 20px;
+            position: relative;
+            left: 600px;
+            font-size: large;
+            font-weight: bolder;
+        }
+
+        .header ul li a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .header ul li a:hover {
+            color: darkorange;
+        }
+
+        .header ul li::after {
+            content: '';
+            background-color: lawngreen;
+            height: 3px;
+            width: 0;
+            bottom: -8px;
+            transition: 0.6s;
+            position: absolute;
+            left: 0;
+        }
+
+        .header ul li:hover::after {
+            width: 100%;
+        }
+
+        .branch {
+            color: rgb(255, 0, 0);
+            text-align: center;
+            position: relative;
+            top: 20px;
+        }
+    </style>
+
+    <script>
+        function showNumberOfPeopleInput() {
+            var select = document.getElementById("numberOfPeopleSelect");
+            var inputContainer = document.getElementById("numberOfPeopleInputContainer");
+
+            if (select.value === "5+") {
+                inputContainer.style.display = "block";
+            } else {
+                inputContainer.style.display = "none";
+            }
+        }
+
+        function validateNameInput(event) {
+            var input = event.target;
+            input.value = input.value.replace(/[^a-zA-Z\s]/g, '');
+        }
+
+        function clearEmailPlaceholder() {
+            var emailInput = document.getElementById("emailInput");
+            if (emailInput.value === "@.com") {
+                emailInput.value = "";
+            }
+        }
+
+        function restoreEmailPlaceholder() {
+            var emailInput = document.getElementById("emailInput");
+            if (emailInput.value === "") {
+                emailInput.value = "@.com";
+            }
+        }
+
+        window.onload = function () {
+            var emailInput = document.getElementById("emailInput");
+            emailInput.value = "@.com";
+            emailInput.onfocus = clearEmailPlaceholder;
+            emailInput.onblur = restoreEmailPlaceholder;
+        };
+
+     /*   function submitBookingForm(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            setTimeout(function () {
+                alert('Table booked successfully!'); // Show success message
+                document.getElementById("bookingForm").submit(); // Submit the form
+            }, 2000); // Adjust the delay as needed (currently 2 seconds)
+        }
+		
+*/  
+ </script>	
+	
+ <script>
+	
+	       function prepareEmailContent() {
+	           const customerName = document.getElementById("customerName").value;
+	           const email = document.getElementById("emailInput").value;
+	           const contactNo = document.getElementById("contactNo").value;
+	           const date = document.getElementById("date").value;
+	           const time = document.getElementById("time").value;
+	           const numberOfPeople = document.getElementById("numberOfPeopleSelect").value;
+	           const table = document.getElementById("Selecttable").value;
+	
+	           return {
+	               reciver: email,
+	               subject: "Booking Confirmation",
+	               sendBody: `
+	                   Dear ${customerName},
+	
+	                   Your booking request has been received. Here are the details:
+	                   - Contact Number: ${contactNo}
+	                   - Date: ${date}
+	                   - Time: ${time}
+	                   - Number of People: ${numberOfPeople}
+	                   - Table Number: ${table}
+	
+	                   We look forward to serving you!
+	
+	                   Regards,
+	                   Restaurant Team
+	               `
+	           };
+	       }
+	
+	       function submitForm(event) {
+	           event.preventDefault();
+	
+	           const emailContent = prepareEmailContent();
+	           
+	           fetch('/mail', {
+	               method: 'POST',
+	               headers: {
+	                   'Content-Type': 'application/json'
+	               },
+	               body: JSON.stringify(emailContent)
+	           })
+	           .then(response => response.json())
+	           .then(data => {
+	               if (data.success) {
+	                   window.location.href = '/success-page'; // Redirect on success
+	               } else {
+	                   window.location.href = '/error-page'; // Redirect on error
+	               }
+	           })
+	           .catch(error => {
+	               console.error('Error:', error);
+	               window.location.href = '/error-page'; // Redirect on error
+	           });
+	       }
+
+ </script>
+	
+</head>
+
+<body>
+
+    <div class="header">
+    </div>
+
+    <div class="background">
+        <div class="branch">
+            <h1>Welcome to Main Branch</h1>
+        </div>
+        <div class="container">
+            <div class="outline">
+                <div class="Text">
+                    <h1 style="font-size: 40px;">Time Open</h1><br>
+                    <h3 style="color: darkolivegreen; font-size: 20px;">Monday-Friday</h3><br>
+                    <p>7am - 11am (Breakfast)</p><br>
+                    <p>12pm - 4pm (Lunch)</p><br>
+                    <p>6pm - 11pm (Dinner)</p><br>
+                    <h3 style="color: darkolivegreen;">Saturday and Sunday</h3><br>
+                    <p>8am - 12pm (Breakfast)</p><br>
+                    <p>1pm - 5pm (Lunch)</p><br>
+                    <p>7pm - 1am (Dinner)</p><br>
+                    <hr><br>
+                    <h3>Call Us (+91) 7893839384</h3><br>
+                </div>
+            </div>
+        </div>
+        <div class="register">
+			<form id="bookingForm">
+			            <div class="heading-yellow">
+			                <h2>Book a Table</h2>
+			            </div>
+			            <br>
+			            <div class="form-fields">
+			                <p id="p">Your Name :</p>
+			                <input type="text" name="customerName" id="customerName" maxlength="20"
+			                    placeholder="Enter Your Name" style="text-transform: capitalize;" oninput="validateNameInput(event)"
+			                    title="Name should only contain letters. e.g. John" required>
+			            </div>
+			            <div class="form-fields">
+			                <p id="p">E-Mail ID :</p>
+			                <input type="email" name="email" id="emailInput" placeholder="@.com" required>
+			            </div>
+			            <div class="form-fields">
+			                <p id="p">Contact No :</p>
+			                <input type="tel" name="contactNo" id="contactNo" pattern="[0-9]{10}"
+			                    placeholder="Enter Your Contact No" title="Phone number with 7-9 and remaining 9 digits with 0-9"
+			                    required>
+			            </div>
+			            <div class="form-fields">
+			                <p id="p">Select Date :</p>
+			                <input type="date" name="date" id="date" required>
+			            </div>
+			            <div class="form-fields">
+			                <p id="p">Select Time :</p>
+			                <input type="time" name="time" id="time" required>
+			            </div>
+			            <div class="form-fields">
+			                <p id="p">Number of People :</p>
+			                <select name="numberOfPeople" id="numberOfPeopleSelect" onchange="showNumberOfPeopleInput()" required>
+			                    <option value="">Select</option>
+			                    <option value="1">1</option>
+			                    <option value="2">2</option>
+			                    <option value="3">3</option>
+			                    <option value="4">4</option>
+			                    <option value="5+">5+</option>
+			                </select>
+			            </div>
+			            <div class="form-fields">
+			                <p id="p">Select Your Table :</p>
+			                <select name="table" id="Selecttable" required>
+			                    <option value="">Select</option>
+			                    <option value="1">1</option>
+			                    <option value="2">2</option>
+			                    <option value="3">3</option>
+			                    <option value="4">4</option>
+			                    <option value="5">5</option>
+			                    <option value="6">6</option>
+			                </select>
+			            </div>
+			            <div id="numberOfPeopleInputContainer" class="form-fields" style="display: none;">
+			                <p id="p">Please specify:</p>
+			                <input type="number" name="specificNumberOfPeople" id="specificNumberOfPeople"
+			                    placeholder="Enter number of people" min="5">
+			            </div>
+			            <br>
+			            <div class="form-fields">
+			                <button type="submit" class="btu">Book Now</button>
+			            </div>
+			        </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

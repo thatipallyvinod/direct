@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Homepage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .header {
+            width: 100%;
+            height: 75px;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 150px;
+            background-image: url("https://image.shutterstock.com/image-vector/food-service-vector-logo-design-260nw-252714379.jpg"); 
+            background-size: 110px;
+            background-repeat: no-repeat;
+            background-position: 20px center;
+        }
+
+        .header ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header ul li {
+            font-size: large;
+            font-weight: bolder;
+        }
+
+        .header ul li a {
+            text-decoration: none;
+            color: white;
+            transition: color 0.3s;
+        }
+
+        .header ul li a:hover {
+            color: darkorange;
+        }
+
+        .header ul li::after {
+            content: '';
+            background-color: lawngreen;
+            height: 3px;
+            width: 0;
+            transition: width 0.6s;
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+        }
+
+        .header ul li:hover::after {
+            width: 100%;
+        }
+
+        .content {
+            text-align: center;
+            color: white;
+            padding-top: 130px;
+        }
+		.size{
+			width: 50px;
+			height: 400px;
+			margin-left: 400px;
+		
+				}
+        #h {
+            font-style: italic;
+            margin: 0 auto;
+            padding-bottom: 20px;
+            color: deeppink;
+            transition: color 0.5s, text-shadow 0.5s;
+        }
+
+        #h:hover {
+            color: red;
+            text-shadow: 0 0 20px #547181;
+            font-weight: bolder;
+        }
+
+        .p {
+            font-size: large;
+            font-style: italic;
+            color: goldenrod;
+            transition: color 0.5s, text-shadow 0.5s;
+        }
+
+        .p:hover {
+            color: deepskyblue;
+            font-weight: bolder;
+            text-shadow: 0 0 20px #00b3ff;
+        }
+
+        .routeImage {
+            height: 340px;
+            width: 25%;
+            border-radius: 50%;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyfO44-lv48gy37JidEU5WWUfmR4c9lgRX4w&s");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            margin: 35px auto;
+            animation: rotate 20s infinite linear;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(90deg); }
+            50% { transform: rotate(180deg); }
+            100% { transform: rotate(360deg); }
+            50% { background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmnFHuQg-RbSNU02dGud6IVH8Yy8B6fI6AWQ&s"); }
+            100% { background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUdFwlw8J5L_FoD8vTxcmsQdPPc2j6QfJytw&s"); }
+        }
+
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRevfHTFLNC4awamEQhhMaiEQ-FbeXVPPnMAg&s");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            z-index: -1;
+            filter: blur(8px);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+		<ul>
+		          <li><a th:href="@{/customer/entrypoint}">Home</a></li>
+		          <li><a th:href="@{/customer/menu}">Menu</a></li>
+		          <li><a th:href="@{/customer/branches}">Our Branches</a></li>
+		          <li><a th:href="@{/customer/service}">Services</a></li>
+		          <li><a th:href="@{/customer/about}">About Us</a></li>
+		          <li><a th:href="@{/customer/contact}">Contact Us</a></li>
+		          <li><a th:href="@{/customer/razopay}">Payments</a></li>
+				  <li><a th:href="@{/customer/login}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-camera size" viewBox="0 0 16 16">
+				    <path d="M15 12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h1.172a3 3 0 0 0 2.12-.879l.83-.828A1 1 0 0 1 6.827 3h2.344a1 1 0 0 1 .707.293l.828.828A3 3 0 0 0 12.828 5H14a1 1 0 0 1 1 1zM2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4z"/>
+				    <path d="M8 11a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m0 1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 6.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/>
+				  </svg></i></a></li>
+		         
+		 </ul>
+    </div>
+    <div class="background"></div>
+    <div class="content">
+        <h1 id="h">Enjoy Our <br>Delicious Meal</h1>
+        <p class="p">Good Ideas Start With Brainstorming <br>Great Ideas Start With Our Meals..</p>
+        <div class="routeImage"></div>
+		
+    </div>
+</body>
+</html>

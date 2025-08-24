@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<Style>
+		.img_card {
+			height: 480px;
+			width: 20%;
+			background-color: aqua;
+			position: relative;
+			display: inline-block;
+			margin: 30px 20px;
+			background: linear-gradient(145deg, #e6e6e6, #ffffff);
+			box-shadow: 0 0 20px 2px rgba(0, 0, 0, 0.3);
+			border-radius: 15px;
+		}
+
+		.img_test {
+			height: 200px;
+			width: 100%;
+			background-color: black;
+			box-shadow: 0 0 20px 2px rgba(0, 0, 0, 0.3);
+			border-radius: 15px;
+			position: relative;
+			bottom: 40px;
+		}
+
+		.img_card:hover {
+			background: linear-gradient(90deg, rgba(2, 2, 36, 0.7) 0%, rgba(9, 9, 221, 0.7) 35%, rgba(0, 212, 225, 0.7) 100%);
+			box-shadow: 8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff;
+			transform: scale(1.03);
+			transition: 2s;
+		}
+
+		#g1 {
+			text-align: center;
+			padding: 2%;
+		}
+
+		h3,
+		p {
+			position: relative;
+			top: 200px;
+		}
+
+		p {
+			font-size: 25px;
+			color: goldenrod;
+		}
+
+		p:hover {
+			color: black;
+		}
+
+		.img {
+			background-image: url("https://tse3.mm.bing.net/th?id=OIP.mmrtDp_w6NK65rbSnPJF-wHaEo&pid=Api&P=0&h=220");
+			background-repeat: no-repeat;
+			position: relative;
+			background-size: cover;
+		}
+
+		* {
+			margin: 0px;
+			padding: 0px;
+		}
+
+		.header {
+			width: 100%;
+			height: 75px;
+			background-color: black;
+			background-image: url("https://image.shutterstock.com/image-vector/food-service-vector-logo-design-260nw-252714379.jpg");
+			background-size: 110px;
+			background-repeat: no-repeat;
+			background-position: 150px;
+		}
+
+		.header ul li {
+			display: inline-block;
+			margin: 30px 20px;
+			position: relative;
+			left: 600px;
+			font-size: large;
+			font-weight: bolder;
+		}
+
+		.header ul li a {
+			text-decoration: none;
+			color: white;
+		}
+
+		.header ul li a:hover {
+			color: darkorange;
+		}
+
+		.header ul li::after {
+			content: '';
+			background-color: lawngreen;
+			height: 3px;
+			width: 0;
+			bottom: -8px;
+			transition: 0.6s;
+			position: absolute;
+			left: 0;
+		}
+
+		html,
+		body {
+			margin: 0;
+			padding: 0;
+			width: 100%;
+			height: 100%;
+		}
+
+		.header ul li:hover::after {
+			width: 100%;
+		}
+	</Style>
+</head>
+
+<body>
+
+
+
+	<div class="header">
+		<ul>
+		           <li><a href="/customer/entrypoint">Home</a></li>
+		           <li><a href="/customer/menu">Menu</a></li>
+		           <li><a href="/customer/branches">Our Branches</a></li>
+		           <li><a href="/customer/service">Services</a></li>
+		           <li><a href="/customer/about">About Us</a></li>
+		           <li><a href="/customer/contact">Contact Us</a></li>
+		           <li><a href="/customer/razopay">Payments</a></li>
+	  </ul>
+	</div>
+
+
+	<div class="img">
+		<div id="g1">
+			<h1>Our services</span>
+				<br>
+				<div class="container">
+					<div class="img_card">
+						<div class="img_test"
+							style="background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkySEltOiTpKf0mJSRAtG7K0UOJhE7zHlbYQ&s);">
+							<h3>Master Chef</h3>
+							<p>Our journey began with a deep appreciation for the artistry and dedication showcased on
+								popular cooking shows like 'MasterChef</p>
+						</div>
+					</div>
+
+					<div class="img_card">
+						<div class="img_test"
+							style="background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDBSyZR_QEZMCmW3xhMKDpflYfOinrDuaSwQ&s);">
+							<h3>Quality Food</h3>
+							<p>A quality isn't just a standard—it's a promise.</p>
+						</div>
+					</div>
+
+					<div class="img_card">
+						<div class="img_test"
+							style="background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaoejMhX37CAEeOkHG0GNuZXfivQmEhYo87KlnlSUhpq99LPqzGN5WJ4w6LVBMUIVvfVU&usqp=CAU);">
+							<h3>Service 24/7</h3>
+							<p>That's why we're proud to offer round-the-clock service, ensuring that you can enjoy
+								exceptional food and hospitality whenever your craving strikes.</p>
+						</div>
+					</div>
+				</div>
+				        
+		</div>
+	</div>
+</body>
+
+</html>
